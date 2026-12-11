@@ -1,0 +1,10 @@
+node_modules/
+.env.local
+deploy/.env.local
+deploy/.supabase-db-password.txt
+deploy/build/
+deploy/supabase/supabase/.temp/
+*.log
+*.zip
+cert/
+.DS_Store

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目协同工作台 · 使用说明</title>
+<style>
+  :root{--bg:#0E0E10;--card:#17171B;--line:#26262E;--ink:#F4F4F5;--ink2:#A1A1AA;--lime:#CBF74E;--blue:#5b78ff;--orange:#FF7A3D;--green:#4ADE80}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter','PingFang SC','Microsoft YaHei',system-ui,sans-serif;line-height:1.7;font-size:15px}
+  .wrap{max-width:920px;margin:0 auto;padding:48px 24px 80px}
+  header{text-align:center;padding:36px 0 28px;border-bottom:1px solid var(--line);margin-bottom:36px}
+  .logo{width:56px;height:56px;border-radius:18px;background:var(--lime);color:#0E0E10;font-weight:800;font-size:24px;display:grid;place-items:center;margin:0 auto 18px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .sub{color:var(--ink2);margin-top:10px;font-size:15px}
+  h2{font-size:20px;margin:38px 0 14px;display:flex;align-items:center;gap:10px}
+  h2 .n{width:28px;height:28px;border-radius:9px;background:var(--lime);color:#0E0E10;font-size:14px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+  h3{font-size:15.5px;margin:18px 0 8px;color:var(--lime)}
+  p{color:var(--ink2);margin-bottom:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .feat b{display:block;font-size:14.5px;margin-bottom:5px}
+  .feat span{color:var(--ink2);font-size:13px}
+  ul{margin:6px 0 12px 20px;color:var(--ink2)}
+  li{margin-bottom:6px}
+  code{background:#0a0a0c;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--lime)}
+  .tag{display:inline-block;padding:2px 10px;border-radius:8px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  .t-lime{background:rgba(203,247,78,.15);color:var(--lime)}.t-blue{background:rgba(91,120,255,.18);color:#9db0ff}.t-orange{background:rgba(255,122,61,.16);color:var(--orange)}.t-green{background:rgba(74,222,128,.15);color:var(--green)}
+  .note{border-left:3px solid var(--orange);background:rgba(255,122,61,.07);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--ink2);font-size:13.5px;margin:12px 0}
+  .ok{border-left-color:var(--green);background:rgba(74,222,128,.07)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--ink2);font-weight:600;font-size:12.5px}
+  .step{display:flex;gap:14px;margin-bottom:14px}
+  .step .b{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;flex-shrink:0;font-size:14px}
+  footer{text-align:center;color:var(--ink2);font-size:12.5px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+  a{color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">协</div>
+    <h1>项目协同工作台</h1>
+    <div class="sub">把项目、客户、任务、回款和团队协同装进一块屏幕 · 内部系统 · 钉钉登录</div>
+  </header>
+
+  <h2><span class="n">1</span>这是什么</h2>
+  <p>一个给 8 人项目团队用的内部协作平台。一个入口管理：<b>项目、客户、结算回款、日历、任务看板、成员负载、对齐资料</b>，并对外提供 <b>MCP 协同接口</b>，让其他 AI/系统也能安全地读写这些数据。</p>
+  <div class="card">
+    <span class="tag t-lime">钉钉扫码免登</span>
+    <span class="tag t-blue">按账号原子授权</span>
+    <span class="tag t-green">真实数据库读写</span>
+    <span class="tag t-orange">MCP 35 工具 + 审计回滚</span>
+  </div>
+
+  <h2><span class="n">2</span>能做什么</h2>
+  <div class="grid">
+    <div class="feat"><b>总览</b><span>团队近况、回款概览、我的任务、成员负载 Top5、今日动态、迷你月历。</span></div>
+    <div class="feat"><b>客户</b><span>客户列表（卡片/表格）、筛选搜索、客户详情、结算与回款管理。</span></div>
+    <div class="feat"><b>项目</b><span>项目卡片、详情页含任务清单、两周甘特（可拖拽改期）、文件区、四泳道看板、客户演示文档。</span></div>
+    <div class="feat"><b>日历</b><span>整月大日历、当日日程、月度里程碑备注。</span></div>
+    <div class="feat"><b>任务</b><span>个人清单 + 项目看板双视图，勾选完成、拖拽换泳道，均实时写库。</span></div>
+    <div class="feat"><b>成员</b><span>成员卡片、在线状态、负载与任务数。</span></div>
+    <div class="feat"><b>数据（负责人）</b><span>每周完成趋势、成员负载分布、部门与客户回款关键指标。</span></div>
+    <div class="feat"><b>管理后台（负责人）</b><span>使用概况、功能热度、操作流、成员账号与权限、MCP Token 与审计回滚、全表数据浏览与导出。</span></div>
+  </div>
+
+  <h2><span class="n">3</span>怎么登录</h2>
+  <div class="card">
+    <div class="step"><div class="b">1</div><div>打开工作台网址，点 <b>「钉钉登录」</b>，用钉钉扫码/授权。</div></div>
+    <div class="step"><div class="b">2</div><div><b>首次登录</b>：如果系统还不能自动认出你，会弹出「绑定钉钉账号」页——<b>只有与你钉钉身份一致的账号才会出现</b>，点你本人那个即可绑定。</div></div>
+    <div class="step"><div class="b">3</div><div>绑定一次后，<b>以后扫码直接进</b>，无需再选。</div></div>
+  </div>
+  <div class="note">本系统<b>没有账号密码、也不能自助注册</b>。账号统一由管理员在后台添加；你只能用自己的钉钉身份登录。若绑定页提示「没有与你一致的账号」，请联系管理员核对你账号里登记的<b>钉钉姓名</b>。</div>
+
+  <h2><span class="n">4</span>日常怎么用</h2>
+  <ul>
+    <li><b>看任务</b>：总览页「我的任务」直接勾选完成；进「任务」页可切个人清单 / 项目看板。</li>
+    <li><b>拖看板</b>：项目详情或任务页的看板，拖动卡片换泳道，自动保存。</li>
+    <li><b>调工期</b>：项目详情的甘特图，拖动色条<b>两端手柄</b>改起止日期、拖<b>条身</b>整体平移，松手即保存。</li>
+    <li><b>管客户/回款</b>：客户页进详情，右栏管理结算（合同额、已回款、待回款、账期、发票）。</li>
+    <li><b>找命令</b>：顶栏搜索框或按 <code>⌘K / Ctrl+K</code> 快速跳转页面、执行命令。</li>
+    <li><b>留言</b>：顶栏聊天图标打开右侧留言抽屉，给成员发消息（演示环境会自动回复）。</li>
+  </ul>
+
+  <h2><span class="n">5</span>负责人（管理员）能做什么</h2>
+  <h3>添加与管理账号</h3>
+  <p>管理后台 →「成员账号」→ <b>添加账号</b>（填姓名、花名拼音账号、岗位、角色）。新账号无密码，本人用钉钉扫码登录后在绑定页选择该账号即可进入。可改角色、解绑钉钉、删除账号。</p>
+  <h3>原子化授权</h3>
+  <p>每个账号点 <b>「权限」</b>，按分组勾选授予的能力（模块查看 / 客户结算 / 项目任务日程 / 后台与 MCP）。<b>授权即时生效</b>，且<b>同时作用于网页操作和该账号绑定的 MCP Token</b>。没勾的能力，无论点按钮还是调接口都会被服务端拦下（403）。</p>
+  <h3>MCP Token 与审计</h3>
+  <ul>
+    <li><b>创建 Token</b>：可<b>绑定到某个账号</b>（继承其权限）并<b>限定工具范围</b>，实现「不同调用方不同能力」。Token 明文只显示一次，请立即保存。</li>
+    <li><b>审计流</b>：所有 MCP 写操作都留痕（谁、何时、改了哪条、改前改后）。</li>
+    <li><b>回滚</b>：单条「回滚（预览）」先看 diff 再确认；也可勾选多条「批量回滚」。新增→回滚即删除，修改→回滚即还原，删除→回滚即恢复。</li>
+  </ul>
+
+  <h2><span class="n">6</span>角色与权限（简版）</h2>
+  <table>
+    <tr><th>角色</th><th>能做什么</th></tr>
+    <tr><td><span class="tag t-lime">负责人 admin</span></td><td>全部：全部门数据看板、新建项目/日程、删除数据、账号与权限管理、MCP Token/审计/回滚。</td></tr>
+    <tr><td><span class="tag t-blue">成员 member</span></td><td>默认：看常规模块、增改客户/结算/任务、拖看板。<b>不能</b>删除、不能新建项目/日程、看不到数据看板与管理后台。</td></tr>
+  </table>
+  <p style="font-size:13.5px">以上为默认；负责人可对任意账号单独增减能力（原子授权）。</p>
+
+  <h2><span class="n">7</span>给其他系统 / AI 接入（MCP）</h2>
+  <div class="card">
+    <p style="margin-bottom:8px">工作台把项目/任务/客户/结算管理封装成 <b>MCP 服务</b>，其他 Agent 可安全调用：</p>
+    <ul style="margin-bottom:8px">
+      <li>地址：<code>POST &lt;部署域名&gt;/mcp</code>（JSON-RPC：<code>initialize</code> / <code>tools/list</code> / <code>tools/call</code>）</li>
+      <li>鉴权：请求头 <code>Authorization: Bearer &lt;TOKEN&gt;</code></li>
+      <li>共 <b>35 个工具</b>：客户/结算/项目/任务的增删改查、批量操作、CSV/JSON 导入、审计与回滚。</li>
+      <li>权限：Token 能做什么，取决于它<b>绑定账号的授权</b>与<b>工具范围</b>；删除/回滚类需相应权限，否则 403。</li>
+    </ul>
+    <p style="font-size:13px;color:var(--ink2)">技术细节（工具清单、入参、审计字段、部署与环境变量）见随包的 <code>docs/AGENT_HANDOFF.md</code>。</p>
+  </div>
+
+  <div class="note ok">小结：<b>钉钉扫码进 → 负责人在后台加账号并授权 → 成员各管各的、负责人看全局 → 需要时把能力通过 MCP Token 开放给其他系统，全程留痕可回滚。</b></div>
+
+  <footer>项目协同工作台 · 内部使用 · 更完整的技术说明见 docs/AGENT_HANDOFF.md</footer>
+</div>
+</body>
+</html>
